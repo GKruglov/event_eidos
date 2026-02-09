@@ -1,0 +1,151 @@
+@prefix : <http://example.org/ontology/domainevent#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <http://example.org/ontology/domainevent> .
+
+<http://example.org/ontology/eventstorming> rdf:type owl:Ontology ;
+    rdfs:comment "A domain-centric sub-ontology based on Brandolini's notation. Focuses exclusively on the semantic structure and relationships of 'Domain Event' across different modeling contexts."@en ;
+    rdfs:comment "Доменно-центричная суб-онтология, основанная на нотации Брандолини. Сфокусирована исключительно на семантической структуре и отношениях 'Доменного События' в различных контекстах моделирования."@ru .
+
+#################################################################
+#    META-MODEL CLASSES (Классы мета-модели)
+#################################################################
+
+:EventStormingAspect rdf:type owl:Class ;
+    rdfs:label "Event Storming Aspect"@en, "Аспект Event Storming"@ru ;
+    rdfs:comment "A specific mode or level of abstraction within the Event Storming workshop."@en ;
+    rdfs:comment "Конкретный режим или уровень абстракции в рамках воркшопа Event Storming."@ru .
+
+#################################################################
+#    CORE CLASSES (Sticky Notes / Основные Стикеры)
+#################################################################
+
+:DomainEvent rdf:type owl:Class ;
+    rdfs:label "Domain Event (Orange)"@en, "Доменное Событие (Оранжевый)"@ru ;
+    rdfs:comment "A verb at past tense. Relevant for the business. Represents a fact."@en ;
+    rdfs:comment "Глагол в прошедшем времени. Значимый факт для бизнеса."@ru .
+
+:Command rdf:type owl:Class ;
+    rdfs:label "Command (Blue)"@en, "Команда (Синий)"@ru ;
+    rdfs:comment "A decision, action, or request sent to the system."@en ;
+    rdfs:comment "Решение, действие или запрос, отправленный в систему."@ru .
+
+:Aggregate rdf:type owl:Class ;
+    rdfs:label "Aggregate (Yellow)"@en, "Агрегат (Желтый)"@ru ;
+    rdfs:comment "Cluster of domain objects treated as a unit. Determines state changes."@en ;
+    rdfs:comment "Кластер доменных объектов, рассматриваемый как единое целое. Определяет изменение состояния."@ru .
+
+:Policy rdf:type owl:Class ;
+    rdfs:label "Policy (Purple)"@en, "Политика (Фиолетовый)"@ru ;
+    rdfs:comment "Reactive logic. 'Whenever X then Y'. Automation or process listener."@en ;
+    rdfs:comment "Реактивная логика. 'Когда происходит X, то сделай Y'. Автоматизация или слушатель процесса."@ru .
+
+:ReadModel rdf:type owl:Class ;
+    rdfs:label "Read Model (Green)"@en, "Модель Чтения (Зеленый)"@ru ;
+    rdfs:comment "Information needed to make a decision. A projection of data."@en ;
+    rdfs:comment "Информация, необходимая для принятия решения. Проекция данных."@ru .
+
+:ExternalSystem rdf:type owl:Class ;
+    rdfs:label "External System (Pink)"@en, "Внешняя Система (Розовый)"@ru ;
+    rdfs:comment "A third-party provider or legacy system outside our control."@en ;
+    rdfs:comment "Сторонний провайдер или легаси-система вне нашего контроля."@ru .
+
+:Actor rdf:type owl:Class ;
+    rdfs:label "Actor/User (Small Yellow)"@en, "Актор/Пользователь (Маленький желтый)"@ru ;
+    rdfs:comment "A person who executes a Command."@en ;
+    rdfs:comment "Человек, который выполняет Команду."@ru .
+
+#################################################################
+#    CONTEXTUAL CONTAINERS (Environment / Среда)
+#################################################################
+
+:Timeline rdf:type owl:Class ;
+    rdfs:label "Timeline (The Wall)"@en, "Хронология (Стена)"@ru ;
+    rdfs:comment "The physical space representing time flow from left to right."@en ;
+    rdfs:comment "Физическое пространство, представляющее поток времени слева направо."@ru .
+
+:BoundedContext rdf:type owl:Class ;
+    rdfs:label "Bounded Context (Boundary)"@en, "Ограниченный Контекст (Граница)"@ru ;
+    rdfs:comment "A semantic boundary drawn to separate different models."@en ;
+    rdfs:comment "Семантическая граница, разделяющая различные модели."@ru .
+
+#################################################################
+#    PROPERTIES (Relationships / Отношения)
+#################################################################
+
+:triggers rdf:type owl:ObjectProperty ;
+    rdfs:label "triggers"@en, "запускает"@ru .
+
+:updates rdf:type owl:ObjectProperty ;
+    rdfs:label "updates"@en, "обновляет"@ru .
+
+:invokedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "invoked by"@en, "вызывается"@ru .
+
+:producedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "produced by"@en, "произведено"@ru .
+
+:leadsTo rdf:type owl:ObjectProperty ;
+    rdfs:label "leads to"@en, "приводит к"@ru .
+
+:causedBy rdf:type owl:ObjectProperty ;
+    rdfs:label "caused by"@en, "вызвано"@ru .
+
+:isRecordedOn rdf:type owl:ObjectProperty ;
+    rdfs:label "is located on"@en, "размещено на"@ru .
+
+:crossesBoundary rdf:type owl:ObjectProperty ;
+    rdfs:label "crosses boundary"@en, "пересекает границу"@ru .
+
+#################################################################
+#    ASPECT 1: BIG PICTURE (Discovery Context)
+#################################################################
+
+:BigPictureContext rdf:type :EventStormingAspect, owl:NamedIndividual ;
+    rdfs:label "Big Picture Aspect"@en, "Аспект Общей Картины"@ru .
+
+# В этом аспекте Event - это просто точка на оси времени
+:DomainEvent
+    :isRecordedOn :Timeline .
+
+#################################################################
+#    ASPECT 2: PROCESS MODELING (Behavioral Flow)
+#################################################################
+
+:ProcessModelingContext rdf:type :EventStormingAspect, owl:NamedIndividual ;
+    rdfs:label "Process Modeling Aspect"@en, "Аспект Моделирования Процессов"@ru .
+
+# В этом аспекте Event является центром потока: Причина (Command) -> Event -> Следствие (Policy/ReadModel)
+:DomainEvent
+    :causedBy :Command ;
+    :triggers :Policy ;
+    :updates :ReadModel ;
+    :producedBy :ExternalSystem ;
+    :leadsTo :ExternalSystem .
+
+:Command
+    :invokedBy :Actor .
+
+#################################################################
+#    ASPECT 3: DESIGN LEVEL (Software Design)
+#################################################################
+
+:DesignLevelContext rdf:type :EventStormingAspect, owl:NamedIndividual ;
+    rdfs:label "Design Level Aspect"@en, "Аспект Проектирования"@ru .
+
+# В этом аспекте фокус смещается на Агрегат как исполнителя
+:DomainEvent
+    :producedBy :Aggregate .      # <-- ФОКУС: Кто конкретно (структурно) породил событие
+
+#################################################################
+#    ASPECT 4: STRATEGIC DESIGN (Integration)
+#################################################################
+
+:StrategicContext rdf:type :EventStormingAspect, owl:NamedIndividual ;
+    rdfs:label "Strategic Design Aspect"@en, "Аспект Стратегического Проектирования"@ru .
+
+# В этом аспекте Event - это сообщение, пересекающее границу
+:DomainEvent
+    :crossesBoundary :BoundedContext .
